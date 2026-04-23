@@ -90,3 +90,22 @@ IChatClient client = new OpenAIClient(apiKey, options).GetChatClient("openai/gpt
 
 //Console.WriteLine($"Response:\n{response}");
 #endregion
+
+#region Structured output
+
+var StructuredOutputPrompt = """
+    You will extract the following information from the given text and provide it in a structured format (JSON):
+    - Name
+    - Age
+    - Occupation
+    - Location
+    Text: "John Doe is a 30-year-old software engineer living in New York City."
+    """;
+
+Console.WriteLine($"Prompt: {StructuredOutputPrompt}");
+
+ChatResponse response = await client.GetResponseAsync(StructuredOutputPrompt);
+
+Console.WriteLine($"Response:\n{response}");
+
+#endregion
