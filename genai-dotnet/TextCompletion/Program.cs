@@ -8,14 +8,14 @@ using System.ClientModel;
     .AddUserSecrets<Program>()
     .Build();
 
-var apiKey = new ApiKeyCredential(config["GitHubModels:Token"]) ?? throw new InvalidOperationException("API key not found in user secrets.");
+var apiKey = new ApiKeyCredential(config["Groq:ApiKey"]) ?? throw new InvalidOperationException("API key not found in user secrets.");
 var options = new OpenAIClientOptions()
 {
-   Endpoint = new Uri("https://models.github.ai/inference")
+   Endpoint = new Uri("https://api.groq.com/openai/v1")
 };
 
 // Create an instance of the OpenAI client
-IChatClient client = new OpenAIClient(apiKey, options).GetChatClient("openai/gpt-5-mini").AsIChatClient();
+IChatClient client = new OpenAIClient(apiKey, options).GetChatClient("llama-3.1-8b-instant").AsIChatClient();
 
 #region Basic Completion
 // send promt and get response from model
