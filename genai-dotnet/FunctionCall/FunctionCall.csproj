@@ -5,6 +5,14 @@
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <UserSecretsId>1e6f1678-9653-45a9-addd-36e185b12a20</UserSecretsId>
   </PropertyGroup>
-
+	
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.AI" Version="10.5.0" />
+		<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.5.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.6" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.6" />
+	</ItemGroup>
+	
 </Project>
