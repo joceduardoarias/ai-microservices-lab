@@ -1,5 +1,4 @@
-﻿// get credentials from user secrest 
-using Microsoft.Extensions.AI;
+﻿ using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Configuration;
 using OpenAI;
 using System.ClientModel;
